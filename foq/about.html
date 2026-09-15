@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Our Founder | Fountain of Qi Wellness</title>
+    <link rel="stylesheet" href="about.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Preloader (Loading Screen) -->
+    <div id="page-loader" class="loader-wrapper">
+        <img src="https://www.dropbox.com/scl/fi/jwk16sih1u4zxp0hh48gn/foq-white-logo.png?rlkey=v8noqosgf0qjquzzq203qg9k3&st=rb81ku5g&raw=1" alt="Fountain of Qi Loading" class="loader-logo">
+        <h1 id="loader-text" class="loader-welcome-text"></h1>
+    </div>
+
+    <!-- Header Navigation (Same as Home) -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <nav class="nav-left">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="about.html" class="nav-link active">About</a>
+            </nav>
+            
+            <div class="brand">
+                <a href="index.html">
+                    <img src="https://www.dropbox.com/scl/fi/jwk16sih1u4zxp0hh48gn/foq-white-logo.png?rlkey=v8noqosgf0qjquzzq203qg9k3&st=rb81ku5g&raw=1" alt="Fountain of Qi Logo" class="nav-logo">
+                </a>
+            </div>
+            
+            <nav class="nav-right">
+                <a href="/offerings.html" class="nav-link">Offerings</a>
+                <a href="#" class="nav-link">Contact</a>
+            </nav>
+        </div>
+        
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Open menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Editorial Hero Section -->
+        <section class="about-hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="page-title">Our Founder</h1>
+                <div class="scroll-indicator">
+                    <span>Scroll to Discover</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Story Section (Modern Split Layout) -->
+        <section class="founder-story">
+            <div class="story-container">
+                
+                <!-- Left Side: Image -->
+                <div class="story-image-col">
+                    <div class="sticky-image-wrapper">
+                        <!-- Using the outdoor image you provided earlier -->
+                        <img src="https://www.dropbox.com/scl/fi/fabgkz31npkdl5xry8f7t/nicole-fountain-of-qi.jpg?rlkey=x2rjiuntmmci2ac9d0zm6zfm5&st=d2ndtmky&raw=1" alt="Nicole Timmerman enjoying nature" class="editorial-img">
+                        <div class="image-accent-box"></div>
+                    </div>
+                </div>
+
+                <!-- Right Side: Text Content -->
+                <div class="story-text-col">
+                    <h5 class="section-subtitle">Meet Nicole</h5>
+                    <h2 class="founder-name">Nicole Timmerman</h2>
+                    <h4 class="founder-tagline">
+                        Inspiring Well-being, One Breath, One Adventure at a Time.
+                    </h4>
+
+                    <p class="lead-text">Since 1997, Nicole has worn many hats, all with the same dedication: guiding people towards radiant well-being. As a seasoned massage therapist, she kneads away tension, not just from muscles, but from minds and souls. In 2022, her passion blossomed into a thriving wellness business, a haven for those seeking harmony within.</p>
+                    
+                    <p>Nicole's magic extends beyond the massage table. She orchestrates soul-stirring retreats, where mountains whisper wisdom, and nature paints tranquil backdrops for yoga poses that melt away stress. Her voice, gentle yet powerful, leads participants through the transformative landscapes of meditation, qigong, and breathwork, unlocking reservoirs of inner peace.</p>
+
+                    <!-- Eye-catching Pull Quote -->
+                    <blockquote class="editorial-quote">
+                        "But Nicole's rhythm isn't confined to tranquil stillness. Music sets her soul ablaze, and her body pulses with the joy of movement."
+                    </blockquote>
+
+                    <p>Hike with her, and you'll witness her infectious laughter echoing through the pines. Paddle alongside her down roaring rapids, and you'll see her eyes sparkle with the thrill of nature's untamed beauty. On sun-kissed beaches, she'll jump in the ocean with her two sons, their joyous yelps painting the perfect soundtrack to a life overflowing with love.</p>
+                    
+                    <p>This is Nicole, authentic and connected. She finds humor in everyday moments, transforming life's little wrinkles into laughter lines. A wife, a mother, a teacher, a healer, and a seeker of joy—she invites you to join her on this beautiful, messy, magnificent journey called life. Because with Nicole Timmerman, well-being isn't just a destination; it's a vibrant dance you do every single day.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Main Footer (Same as Home) -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h2>Fountain of Qi</h2>
+                <p class="brand-sub">Wellness & Retreats</p>
+            </div>
+            <div class="footer-socials">
+                <a href="#" aria-label="Facebook" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/fountainofqi/" aria-label="Instagram" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                <a href="mailto:nicole@fountainofqi.com" aria-label="Email" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
+                <a href="#" aria-label="Newsletter" class="social-icon"><i class="fa-solid fa-newspaper"></i></a>
+            </div>
+            <div class="footer-newsletter">
+                <label for="email-input">JOIN OUR EMAIL LIST</label>
+                <form class="newsletter-form">
+                    <input type="email" id="email-input" placeholder="Enter your email address..." required>
+                    <button type="submit" aria-label="Submit"><i class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Fountain of Qi | <a href="https://www.fountainofqi.com/terms-conditions">Legal policy</a></p>
+            <p>Designed by <a href="https://samuelkorode.com">Sam A.</a></p>
+        </div>
+    </footer>
+
+    <!-- Mobile Sidebar -->
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+    <aside class="mobile-sidebar" id="mobile-sidebar">
+        <button class="close-btn" id="close-btn" aria-label="Close menu">&times;</button>
+        <nav class="mobile-nav">
+            <a href="index.html" class="mobile-link">Home</a>
+            <a href="about.html" class="mobile-link">About</a>
+            <a href="#" class="mobile-link">Offerings</a>
+            <a href="#" class="mobile-link">Contact</a>
+        </nav>
+    </aside>
+
+    <script src="about.js"></script>
+</body>
+</html>

@@ -1,0 +1,1006 @@
+/* --- Base Styles & Variables --- */
+:root {
+    --primary-teal: #2A9D8F; /* Modern teal color matching the image */
+    --text-light: #F8F9FA;
+    --font-main: 'Montserrat', sans-serif;
+    --header-height: 80px;
+    --footer-height: 70px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- Header & Navigation --- */
+.navbar {
+    height: 100px;
+    background-color: var(--primary-teal);
+    display: flex;
+    justify-content: center; /* This centers the entire nav-inner wrapper */
+    align-items: center;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    /* This gap controls the spacing between the links and the logo itself */
+    gap: 4rem; 
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    /* This gap controls the spacing between the individual text links (e.g., Home and About) */
+    gap: 2rem; 
+}
+
+.nav-logo {
+    height: 65px; /* Adjust size based on your preference */
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.nav-logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+/* Subtle background highlight matching your reference image */
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.15); 
+}
+
+/* Position the mobile menu button fixed to the right side */
+.mobile-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    right: 2rem;
+}
+/* --- Hero Section --- */
+/* --- Hero Section --- */
+.hero {
+    /* Instead of flex: 1, we calculate the exact height of the screen minus the header and ticker */
+    height: calc(100vh - var(--header-height) - var(--footer-height)); 
+    background: url('https://www.dropbox.com/scl/fi/4cdiynsust9mi0630dufs/Nicole-Fountain-of-intro.jpg?rlkey=48c7dsa3y7yz7t35t1nxj02pi&st=tbaywaxs&raw=1') center/cover no-repeat;
+    position: relative;
+}
+
+/* Optional overlay to make it look a bit moody like the original */
+.hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+/* --- Footer & Ticker --- */
+.bottom-bar {
+    height: var(--footer-height);
+    background-color: var(--primary-teal);
+    display: flex;
+    align-items: center;
+    padding: 0 3rem;
+    gap: 3rem;
+    z-index: 10;
+}
+
+.mission-text {
+    flex: 1;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+/* Ticker Styles */
+.ticker-wrapper {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.ticker-track {
+    display: flex;
+    gap: 2rem;
+    white-space: nowrap;
+    animation: scrollLeftToRight 15s linear infinite;
+}
+
+.ticker-item {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+@keyframes scrollLeftToRight {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* --- Mobile Sidebar & Overlay --- */
+.mobile-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 40; 
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.mobile-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-sidebar {
+    position: fixed;
+    top: 0;
+    right: -100%; /* Hidden off-screen to the right */
+    width: 280px; 
+    max-width: 80%;
+    height: 100vh;
+    background-color: var(--primary-teal);
+    z-index: 50; 
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+    transition: right 0.3s ease-in-out;
+}
+
+.mobile-sidebar.active {
+    right: 0; /* Slides in */
+}
+
+.close-btn {
+    align-self: flex-end;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 2.5rem;
+    cursor: pointer;
+    line-height: 1;
+    margin-bottom: 2rem;
+    transition: opacity 0.3s;
+}
+
+.close-btn:hover {
+    opacity: 0.7;
+}
+
+.mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.mobile-link {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: padding-left 0.3s ease, opacity 0.3s ease;
+}
+
+.mobile-link:hover {
+    padding-left: 10px;
+    opacity: 0.8;
+}
+
+/* --- Responsive Design (Media Queries) --- */
+@media (max-width: 992px) {
+    .navbar {
+        padding: 0 1.5rem;
+    }
+    .bottom-bar {
+        flex-direction: column;
+        height: auto;
+        padding: 1.5rem;
+        gap: 1rem;
+        text-align: center;
+    }
+    .mission-text {
+        font-size: 0.85rem;
+    }
+    .ticker-wrapper {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-left, .nav-right {
+        display: none; 
+    }
+    .mobile-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .mobile-toggle span {
+        width: 25px;
+        height: 2px;
+        background-color: white;
+    }
+    .brand h1 {
+        font-size: 1.2rem;
+    }
+    
+}
+@media (max-width: 768px) {
+    .nav-inner {
+        width: 100%;
+        justify-content: flex-start; /* Aligns logo to the left on mobile */
+        gap: 0;
+    }
+    
+    .nav-left, .nav-right {
+        display: none; /* Hide the text links to make room for hamburger */
+    }
+    
+    .mobile-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .mobile-toggle span {
+        width: 25px;
+        height: 2px;
+        background-color: var(--text-light);
+    }
+}
+
+/* Add this to your :root variables at the top of your CSS */
+:root {
+    /* Existing variables... */
+    --brand-purple: #7B5C88; /* Extracted from your screenshot */
+    --purple-light: #9475A1;
+}
+
+/* --- Services Section --- */
+.services {
+    background-color: var(--brand-purple);
+    color: var(--text-light);
+    padding: 5rem 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.services-container {
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* --- Intro Text Redesign --- */
+.services-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem auto;
+}
+
+.services-intro h2 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+    color: #E2D4E8; /* Soft contrast */
+}
+
+.services-intro h3 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+
+.intro-text p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+.highlight-quote {
+    font-size: 0.8rem;
+    font-style: italic;
+    font-weight: 500;
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+/* --- Services Grid --- */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem 2rem;
+    text-align: center;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Organic Blob Images */
+.img-blob {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    /* Adding subtle drop shadow for depth */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .img-blob {
+    transform: translateY(-5px);
+}
+
+.img-blob img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Distinct blob shapes for each image based on reference */
+.blob-1 { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+.blob-2 { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+.blob-3 { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; }
+.blob-4 { border-radius: 40% 60% 60% 40% / 60% 30% 70% 40%; }
+
+.service-card h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.snippet {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.85;
+    margin-bottom: 1rem;
+}
+
+/* --- Dropdown Logic (Modern CSS Grid trick) --- */
+.dropdown-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease-out;
+    width: 100%;
+}
+
+.dropdown-content.active {
+    grid-template-rows: 1fr;
+}
+
+.dropdown-inner {
+    overflow: hidden; /* Crucial for the grid trick to work */
+}
+
+.dropdown-inner p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    opacity: 0.85;
+    padding-bottom: 1.5rem;
+}
+
+.read-more-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-family: var(--font-main);
+    font-size: 0.6rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--text-light);
+    transition: opacity 0.3s;
+    margin-top: auto; /* Pushes button to bottom if cards are different heights */
+}
+
+.read-more-btn:hover {
+    opacity: 0.6;
+}
+/* Add these to your existing :root variables at the very top of your CSS file */
+/* 
+    --bg-light: #F9F9F7;
+    --text-dark: #2C3E38;
+*/
+
+/* --- Meet Our Founder Section --- */
+.founder {
+    background-color: #F9F9F7; /* Soft, warm off-white */
+    color: #2C3E38; /* Dark elegant green/grey for readability */
+    padding: 6rem 2rem;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.founder-container {
+    max-width: 1100px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.founder-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.section-subtitle {
+    color: var(--primary-teal);
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.founder-name {
+    font-size: 2.8rem;
+    color: var(--brand-purple);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+/* Adds a nice visual anchor line to the left of the tagline */
+.founder-tagline {
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--primary-teal);
+    margin-bottom: 1.5rem;
+    font-style: italic;
+    border-left: 3px solid var(--brand-purple);
+    padding-left: 1rem;
+    line-height: 1.4;
+}
+
+.founder-content p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+}
+
+/* Modern Pill Button */
+.btn-primary {
+    display: inline-block;
+    padding: 0.8rem 2.5rem;
+    background-color: transparent;
+    color: var(--primary-teal);
+    border: 2px solid var(--primary-teal);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-teal);
+    color: var(--text-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(42, 157, 143, 0.3);
+}
+
+/* --- Image Styling --- */
+.founder-image-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* The decorative block behind the image */
+.image-backdrop {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 100%;
+    height: 100%;
+    background-color: var(--brand-purple);
+    opacity: 0.15;
+    border-radius: 20px;
+    z-index: -1;
+    transition: transform 0.4s ease;
+}
+
+.founder-image-wrapper:hover .image-backdrop {
+    transform: translate(10px, 10px);
+}
+
+.founder-img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    display: block; /* Removes weird spacing under images */
+}
+
+/* --- Responsive Adjustments for Founder Section --- */
+@media (max-width: 992px) {
+    .founder-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 4rem;
+    }
+    .founder-content {
+        align-items: center;
+    }
+    .founder-tagline {
+        border-left: none;
+        border-bottom: 2px solid var(--brand-purple);
+        padding-left: 0;
+        padding-bottom: 1rem;
+    }
+    /* Move background block to the bottom left for mobile */
+    .image-backdrop {
+        top: 15px;
+        right: 15px;
+    }
+}
+
+/* --- Testimonials & Stats Section --- */
+.testimonials-stats {
+    width: 100%;
+}
+
+.testimonials-section {
+    background-color: #F4F6F6; /* Very light grey/teal tint */
+    padding: 5rem 2rem;
+    position: relative;
+}
+
+.text-center {
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--primary-teal);
+}
+
+/* Carousel Layout */
+.carousel-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.carousel-btn {
+    background-color: var(--primary-teal);
+    color: var(--text-light);
+    border: none;
+    min-width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    opacity: 0.8;
+}
+
+.carousel-btn:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.carousel-track {
+    display: flex;
+    overflow-x: hidden; /* Hidden on desktop, controlled by buttons */
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    width: 100%;
+    padding: 1rem 0;
+}
+
+.testimonial-slide {
+    min-width: 100%;
+    flex: 0 0 100%;
+    scroll-snap-align: center; /* Ensures smooth snapping to each slide */
+    text-align: center;
+    padding: 0 4rem; /* Keeps text away from arrows */
+}
+
+.quote {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #3b5952;
+    margin-bottom: 2rem;
+}
+
+.testimonial-img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 0.8rem;
+    position: top;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.testimonial-name {
+    font-size: 1.05rem;
+    color: var(--brand-purple);
+    font-weight: 600;
+}
+
+.testimonial-title {
+    font-size: 0.85rem;
+    color: #666;
+    margin-top: 0.2rem;
+}
+
+.swipe-indicator {
+    display: none; /* Hidden on desktop */
+}
+
+.stats-section {
+    background: url('https://www.dropbox.com/scl/fi/woz26alc3nr0qf103gtlx/board-3.jpg?rlkey=bml51bo7agi6d9s95q9jzh07n&st=qx38m45f&raw=1') center/cover no-repeat;
+    position: relative;
+    padding: 6rem 2rem;
+    color: var(--text-light);
+}
+
+.stats-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(44, 62, 56, 0.7); /* Dark green/grey overlay */
+}
+
+.stats-grid {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    gap: 2rem;
+}
+
+.stat-number {
+    font-size: 3.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.stat-label {
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 768px) {
+    /* Carousel Mobile Fixes */
+    .carousel-btn { 
+        display: none; /* Hide arrows on mobile */
+    }
+    .carousel-track { 
+        overflow-x: auto; /* Enable native swiping */
+    }
+    /* Hide native scrollbar but keep swipe functionality */
+    .carousel-track::-webkit-scrollbar { display: none; }
+    .carousel-track { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    .testimonial-slide {
+        padding: 0 1rem;
+    }
+    
+    .swipe-indicator { 
+        display: block; /* Show swiping visual cue */
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.85rem;
+        color: #888;
+        animation: pulse 2s infinite;
+    }
+    
+    /* Stats Mobile Fixes */
+/* Stats Mobile Fixes */
+    .stats-grid { 
+        grid-template-columns: 1fr; /* 1 per row (vertical stack) */
+        gap: 4rem; /* Increased gap slightly to give each stat breathing room */
+    }
+    .stat-number { font-size: 2.8rem; }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* --- Main Footer --- */
+.site-footer {
+    background-color: var(--primary-teal);
+    color: var(--text-light);
+    padding: 5rem 2rem 2rem; /* Lots of breathing room */
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 3rem;
+}
+
+/* Brand Area */
+.footer-brand h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 0.2rem;
+}
+.brand-sub {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Icon Area (Center) */
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 1.5rem; /* Bold, large icons */
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: var(--text-light);
+    color: var(--primary-teal);
+    transform: translateY(-5px); /* Lift effect */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Newsletter Form (Right) */
+.footer-newsletter {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.footer-newsletter label {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    margin-bottom: 1rem;
+}
+
+.newsletter-form {
+    display: flex;
+    width: 100%;
+    max-width: 300px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+    padding-bottom: 5px;
+    transition: border-color 0.3s;
+}
+
+.newsletter-form:focus-within {
+    border-color: var(--text-light);
+}
+
+.newsletter-form input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    outline: none;
+    font-family: var(--font-main);
+}
+
+.newsletter-form input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.newsletter-form button {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.newsletter-form button:hover {
+    transform: translateX(3px); /* Arrow shoots to the right on hover */
+}
+
+/* Bottom Copyright Section */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.footer-bottom a {
+    color: var(--text-light);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    transition: opacity 0.3s;
+}
+
+.footer-bottom a:hover {
+    opacity: 0.6;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+    
+    .footer-newsletter {
+        align-items: center;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+}
+
+/* --- Custom Page Loader --- */
+.loader-wrapper {
+    background: url('https://www.dropbox.com/scl/fi/4cdiynsust9mi0630dufs/Nicole-Fountain-of-intro.jpg?rlkey=48c7dsa3y7yz7t35t1nxj02pi&st=tbaywaxs&raw=1') center/cover no-repeat;
+    box-shadow: inset 25000px 0 0 0 rgba(0, 0, 0, 0.6);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: var(--primary-teal);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Ensures it sits above absolutely everything */
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+/* Class added by JS to fade out the loader */
+.loader-wrapper.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* The Breathing Logo */
+.loader-logo {
+    width: 130px; 
+    height: auto;
+    margin-bottom: 2rem;
+    animation: breathe 2s infinite ease-in-out; /* Holistic pulsing effect */
+}
+
+/* The Bold Welcome Text */
+.loader-welcome-text {
+    color: var(--text-light);
+    font-size: 2.8rem;
+    font-weight: 700; /* Bold text */
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 0 1rem;
+}
+
+/* Class to hide text on subsequent loads */
+.loader-welcome-text.hidden {
+    display: none;
+}
+
+/* Keyframes for the logo pulse */
+@keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* Mobile adjustments for loader */
+@media (max-width: 768px) {
+    .loader-welcome-text {
+        font-size: 1.8rem;
+    }
+    .loader-logo {
+        width: 100px;
+    }
+}
+
+.explore{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px 0px 10px 0px;
+}
+.explore-button{
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background-color: #E2D4E8;
+    color: #7B5C88;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 12px;
+}
+.explore-button:hover{
+    border-radius: 10px;
+    background-color: #620c86;
+    color: #E2D4E8;
+    font-size: 10px;
+    transition: all ease-in-out 0.3s;
+}
